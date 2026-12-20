@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swordwind — 御剑听风</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Songti SC", "STSong", serif; background: #0a1428; overflow: hidden; }
+  #stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+  #sky { position: absolute; inset: 0; display: block; }
+  .screen { position: absolute; inset: 0; display: grid; place-items: center; z-index: 9;
+    background: linear-gradient(rgba(8,16,36,.06), rgba(8,16,36,.30)); }
+  .box { text-align: center; max-width: 892px; padding: 26px 46px 24px; border: 2px solid #c9a45c; border-radius: 22px;
+    background: rgba(9,20,42,.74); box-shadow: 0 0 90px rgba(242,165,65,.35), inset 0 0 60px rgba(64,140,160,.18); }
+  h1 { font-size: 70px; letter-spacing: 16px; text-indent: 16px; color: #ffe9b8;
+    text-shadow: 0 4px 26px rgba(242,165,65,.65), 0 2px 0 #7a4a12; }
+  h2 { font-size: 22px; letter-spacing: 7px; text-indent: 7px; color: #bfe3ea; font-weight: normal; margin: 4px 0 16px; white-space: nowrap; }
+  .rules { font-size: 17.5px; line-height: 1.58; color: #ecdfc2; }
+  .rules b { color: #ffd98a; }
+  button { margin-top: 24px; font: inherit; font-size: 25px; letter-spacing: 5px; padding: 13px 50px;
+    border-radius: 999px; border: 2px solid #ffd98a; color: #fff3d6; cursor: pointer;
+    background: linear-gradient(#c05a1e, #8a3d12); box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+  button:hover { filter: brightness(1.18); }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="sky" width="1280" height="800"></canvas>
+
+  <div class="screen" id="titleScreen"><div class="box">
+    <h1>御剑听风</h1>
+    <h2>SWORDWIND · A FLIGHT TO THE CLOUD GATE</h2>
+    <div class="rules">
+      Ride your sword over the cloud sea and thread <b>12 lantern gates</b> to reach the Cloud Gate 云阙.<br>
+      Steer with <b>W A S D / arrows</b> or the <b>mouse</b> · <b>Q / E</b> throttle · <b>Shift</b> wind-dash · <b>P</b> pause · <b>M</b> mute<br>
+      Centre a gate for a perfect pass. Gather <b>灵珠 spirit orbs</b> to restore 灵力，<br>
+      and mind the <b>罡风 storm gusts</b> — they shove you off line toward the floating rocks.
+    </div>
+    <button id="startBtn">御剑 · TAKE FLIGHT</button>
+  </div></div>
+
+  <div class="screen hidden" id="endScreen"><div class="box">
+    <h1 id="endTitle">云阙</h1>
+    <h2 id="endSub">THE CLOUD GATE OPENS</h2>
+    <div class="rules" id="endText"></div>
+    <button id="againBtn">再御一程 · FLY AGAIN</button>
+  </div></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
